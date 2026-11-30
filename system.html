@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:monospace;overflow:hidden}
+#black{position:fixed;inset:0;background:#000;z-index:10;animation:blackOut 2s forwards}
+@keyframes blackOut{to{opacity:0;visibility:hidden}}
+#scene{
+ position:fixed;inset:0;opacity:0;
+ background:
+ radial-gradient(ellipse at center,#550000 0%,#190000 35%,#000 75%);
+ animation:sceneIn 2s 2s forwards;
+}
+@keyframes sceneIn{to{opacity:1}}
+.flare{
+ position:absolute;inset:0;
+ background:repeating-linear-gradient(115deg,transparent 0 35px,#ff000018 36px 38px);
+ animation:flash 2s infinite;
+}
+@keyframes flash{50%{opacity:.2}}
+#main{position:relative;z-index:2;padding:20px;opacity:0;animation:show 1s 3.5s forwards}
+@keyframes show{to{opacity:1}}
+h1{
+ text-align:center;color:#ff1717;
+ font-size:clamp(28px,7vw,48px);
+ text-shadow:0 0 10px red,0 0 30px darkred;
+ animation:glitch 1.2s infinite;
+}
+@keyframes glitch{
+ 0%,100%{transform:translate(0)}
+ 25%{transform:translate(2px,-1px)}
+ 50%{transform:translate(-2px,1px)}
+}
+.sub{text-align:center;color:#ff7777;font-size:12px}
+#processing{
+ margin-top:25px;color:#ff2222;font-size:19px;
+ text-shadow:0 0 12px red;
+}
+#logs{
+ height:38vh;overflow:hidden;margin-top:10px;
+ border:1px solid #681010;background:#050000;
+ padding:10px;font-size:10px;line-height:1.7;
+ color:#ff6969;overflow-wrap:anywhere;
+}
+.track{height:9px;background:#222;margin-top:15px}
+#bar{height:100%;width:0;background:#ff1717;box-shadow:0 0 12px red}
+#percent{text-align:center;margin-top:7px;color:white}
+#success{
+ display:none;position:fixed;inset:0;
+ background:#050000;z-index:5;
+ flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;padding:25px;
+}
+#success h2{font-size:32px;color:#ff1717;text-shadow:0 0 20px red}
+#success p{font-size:17px;line-height:1.8;color:white}
+#dark{display:none;position:fixed;inset:0;background:#000;z-index:8}
+#skull{
+ display:none;position:fixed;inset:0;z-index:9;
+ align-items:center;justify-content:center;
+ background:#000;font-size:120px;color:red;
+ text-shadow:0 0 25px red,0 0 60px red;
+ animation:skullPop .5s ease-out;
+}
+@keyframes skullPop{
+ from{transform:scale(0);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+#joke{
+ display:none;position:fixed;inset:0;z-index:11;
+ background:#000;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
+}
+#joke h2{color:#ff2222;font-size:27px}
+#joke p{color:#00ff66;font-size:23px}
+</style>
+</head>
+<body>
+
+<div id="black"></div>
+<div id="scene"><div class="flare"></div></div>
+
+<div id="main">
+<h1>YOUR PROFILE IS BEING HACKED</h1>
+<div class="sub">CRITICAL SECURITY BREACH DETECTED</div>
+
+<div id="processing">PROCESSING...</div>
+<div id="logs"></div>
+
+<div class="track"><div id="bar"></div></div>
+<div id="percent">0%</div>
+</div>
+
+<div id="success">
+<h2>✓ SUCCESSFUL!</h2>
+<p>YOUR PHONE HAS BEEN COMPLETELY HACKED.</p>
+<p>THIS DEVICE IS NO LONGER UNDER YOUR CONTROL.</p>
+</div>
+
+<div id="dark"></div>
+<div id="skull">☠</div>
+
+<div id="joke">
+<h2>GOT SCARED?</h2>
+<p>ভয় পাইলা নাকি? </p>
+<p>একটু মজা করলাম আর কি🤣 </p>
+</div>
+
+<script>
+const messages=[
+"Initializing system process...",
+"Analyzing virtual device information...",
+"Processing profile data...",
+"Scanning simulated storage...",
+"Preparing encrypted data packets...",
+"Processing system configuration...",
+"Analyzing network connection...",
+"Synchronizing virtual database...",
+"Processing user profile...",
+"Checking security protocols...",
+"Generating access sequence...",
+"Loading system modules...",
+"Transferring simulated files...",
+"Verifying virtual connection...",
+"Finalizing system process...",
+"Completing security sequence..."
+];
+
+const logs=document.getElementById("logs");
+const bar=document.getElementById("bar");
+const percent=document.getElementById("percent");
+let progress=0;
+
+function addLog(){
+ let line=document.createElement("div");
+ line.textContent="["+new Date().toLocaleTimeString()+"] "+
+ messages[Math.floor(Math.random()*messages.length)]+
+ " 0x"+Math.random().toString(16).slice(2,10).toUpperCase();
+ logs.appendChild(line);
+ logs.scrollTop=logs.scrollHeight;
+}
+
+setTimeout(()=>{
+ let logTimer=setInterval(addLog,130);
+ let progressTimer=setInterval(()=>{
+  progress++;
+  bar.style.width=progress+"%";
+  percent.textContent=progress+"%";
+
+  if(progress>=100){
+   clearInterval(progressTimer);
+   clearInterval(logTimer);
+
+   setTimeout(()=>{
+    document.getElementById("main").style.display="none";
+    document.getElementById("scene").style.display="none";
+    document.getElementById("success").style.display="flex";
+
+    setTimeout(()=>{
+     document.getElementById("success").style.display="none";
+     document.getElementById("dark").style.display="block";
+
+     setTimeout(()=>{
+      document.getElementById("dark").style.display="none";
+      document.getElementById("skull").style.display="flex";
+
+      setTimeout(()=>{
+       document.getElementById("skull").style.display="none";
+       document.getElementById("joke").style.display="flex";
+      },1800);
+     },500);
+    },3000);
+   },500);
+  }
+ },100);
+},4000);
+</script>
+</body>
+</html>
